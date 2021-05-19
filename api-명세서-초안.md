@@ -6,17 +6,17 @@ req: username: String // username이 존재하지 않을 수 있음.
 res: 네이밍, 타입, 구조는 바꾸셔도 됩니다. 
 ```json
 {
-	validation: String, // username이 실제 존재하는지에 따라 "VALID" , "INVALID" 
-	username: String, // username 그대로 반환
-	commitsRecord: [ 
+	"validation": "VALID", // "VALID" or "INVALID" 
+	"username": "sweethoneybee", // return requested username
+	"commitsRecord": [ 
 		{
-			count: Number
-			date: String
-			level: Number
-		}, ...
+			"count": 2,
+			"date": "2021-02-12",
+			"level": 1
+		},
 	],
-	profileImageUrl: String,
-	commitStreak: Number
+	"profileImageUrl": "https://avatars.githubusercontent.com/u/25628769?v=4",
+	"commitStreak": 213
 }
 ```
 
@@ -27,16 +27,27 @@ res:
 ```json
 [
 	{
-		validation: String
-		username: String
-		commitsRecord: [
+		"validation": "VALID",
+		"username": "sweethoneybee",
+		"commitsRecord": [
 			{
-				count: Number
-				date: String
-				level: Number
-			}
+				"count": 3,
+				"date": "2021-03-12",
+				"level": 1
+			},
 		]
-	}, ...	
+	},	
+	{
+		"validation": "VALID",
+		"username": "parkyounbae",
+		"commitsRecord": [
+			{
+				"count": 0,
+				"date": "2021-03-12",
+				"level": 0
+			},
+		]
+	},
 ]
 ```
 
@@ -46,12 +57,10 @@ req: username: String
 res:
 ```json
 {
-	validation: String, // username이 실제 존재하는지에 따라 "VALID" , "INVALID" 
-	tier: String,  
-	totalCommits: Number, 
-	average: Number,
-	maxCommitStreak: Number,
+	"validation": "VALID",
+	"tier": "Sliver",  
+	"totalCommits": 1023, 
+	"average": 3,
+	"maxCommitStreak": 256
 }
 ```
-
-#코코아터치
